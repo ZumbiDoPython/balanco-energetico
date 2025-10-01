@@ -1,0 +1,10 @@
+# Configuração para PgBouncer (Pooling - porta 6543)
+# Use esta configuração para evitar problemas com prepared statements
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:6543/DB?pgbouncer=true&connection_limit=1&sslmode=require"
+
+# Configuração alternativa para conexão direta (porta 5432)
+# Use esta se quiser manter prepared statements
+# DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DB?sslmode=require"
+
+# Exemplo com suas credenciais (substitua pelos valores corretos):
+# DATABASE_URL="postgresql://postgres.mzdywzvcgqvgyhoiytzk:[SENHA]@aws-1-sa-east-1.pooler.supabase.com:6543/postgres?pgbouncer=true&connection_limit=1&sslmode=require"

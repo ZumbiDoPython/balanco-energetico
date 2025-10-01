@@ -1,0 +1,24 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model SCDE {
+  recordId           BigInt    @id @default(autoincrement()) @db.BigInt
+  createdAt          DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  clientName         String?   @map("clientName")
+  periodRef          String?   @map("periodRef") @db.VarChar(6)
+  consumed           Decimal?  @db.Decimal
+  statusMeasurement  String?   @map("statusMeasurement")
+  origin             String[]  @default([])
+  group              String?   @map("group")
+
+  @@map("SCDE")
+}
